@@ -15,6 +15,7 @@ class StoreUserAction
             "email" => $dto->email,
             "password" => $dto->password,
             "phone" => $dto->phone,
+            "point" => $dto->point
         ]);
 
         return $user;

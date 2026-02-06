@@ -13,6 +13,38 @@ use App\Models\User;
 
 class UserController extends Controller
 {
+    public function show(Request $request, $id)
+    {
+        $user = User::find($id);
+        if (!$user) {
+            return response()->json(
+                [
+                    "message" => "User not found",
+                ],
+                404,
+            );
+        }
+        return response()->json([
+            "user" => $user,
+        ]);
+    }
+
+    public function points($id)
+    {
+        $user = User::find($id);
+        if (!$user) {
+            return response()->json(
+                [
+                    "message" => "User not found",
+                ],
+                404,
+            );
+        }
+        return response()->json([
+            "point" => $user->point,
+        ]);
+    }
+
     public function login(LoginRequest $request, LoginAction $action)
     {
         try {
@@ -23,16 +55,19 @@ class UserController extends Controller
                 "token" => $result["token"],
             ]);
         } catch (\Exception $e) {
-            return response()->json([
-                "message" => "Failed to login",
-                "error" => $e->getMessage(),
-            ], 500);
+            return response()->json(
+                [
+                    "message" => "Failed to login",
+                    "error" => $e->getMessage(),
+                ],
+                500,
+            );
         }
     }
 
     public function store(Request $request, StoreUserAction $action)
     {
-        try{
+        try {
             $dto = UserDTO::fromRequest($request);
             $user = $action->execute($dto);
             return response()->json([
@@ -40,10 +75,13 @@ class UserController extends Controller
                 "message" => "User created successfully",
             ]);
         } catch (\Exception $e) {
-            return response()->json([
-                "message" => "Failed to create user",
-                "error" => $e->getMessage(),
-            ], 500);
+            return response()->json(
+                [
+                    "message" => "Failed to create user",
+                    "error" => $e->getMessage(),
+                ],
+                500,
+            );
         }
     }
 }

@@ -12,6 +12,7 @@ class UserDTO
         public string $email,
         public string $password,
         public string $phone,
+        public int $point = 0,
     ) {}
 
     public static function fromRequest(Request $request): UserDTO
@@ -22,6 +23,7 @@ class UserDTO
             $request->input("email"),
             $request->input("password"),
             $request->input("phone"),
+            $request->input("point", 0),
         );
     }
 }

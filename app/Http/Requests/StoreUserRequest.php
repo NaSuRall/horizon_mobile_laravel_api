@@ -27,6 +27,7 @@ class StoreUserRequest extends FormRequest
             "email" => "required|email|unique:users,email",
             "password" => "required|string|min:8|confirmed",
             "phone" => "required|string|max:20",
+            "point" => "integer|min:0"
         ];
     }
 }
